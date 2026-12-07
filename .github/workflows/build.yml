@@ -12,32 +12,18 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - rid: osx-arm64
-            name: officecli-mac-arm64
-            os: macos-latest
-          - rid: osx-x64
-            name: officecli-mac-x64
-            os: macos-latest
-          - rid: linux-x64
-            name: officecli-linux-x64
+          - rid: linux-arm
+            name: officecli-linux-arm
             os: ubuntu-latest
-          - rid: linux-arm64
-            name: officecli-linux-arm64
+          - rid: linux-musl-arm
+            name: officecli-linux-alpine-arm
             os: ubuntu-latest
-          - rid: linux-musl-x64
-            name: officecli-linux-alpine-x64
+          - rid: android-arm
+            name: officecli-android-arm
             os: ubuntu-latest
-          - rid: linux-musl-arm64
-            name: officecli-linux-alpine-arm64
-            os: ubuntu-latest
-          - rid: win-x64
-            name: officecli-win-x64.exe
-            os: windows-latest
-          - rid: win-arm64
-            name: officecli-win-arm64.exe
-            os: windows-latest
     runs-on: ${{ matrix.os }}
 
     defaults:
